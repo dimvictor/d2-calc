@@ -9,3 +9,7 @@ func (c Calculator) Add(a, b int) int {
 func (c Calculator) Sub(a, b int) int {
 	return a - b
 }
+
+func (c Calculator) Mult(a, b int) int {
+	return a * b
+}
