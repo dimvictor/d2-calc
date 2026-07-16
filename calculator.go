@@ -1,19 +1,75 @@
 package main
 
-type Calculator struct{}
+type opfunc func(nums ...int) int
+type operations map[byte]opfunc
 
-func (c Calculator) Add(a, b int) int {
-	return a + b
+type Calculator struct {
+	Ops operations
 }
 
-func (c Calculator) Sub(a, b int) int {
-	return a - b
+func NewCalc() Calculator {
+	ops := map[byte]opfunc{
+		'+': add,
+		'-': sub,
+		'*': mult,
+		'/': div,
+	}
+
+	return Calculator{ops}
 }
 
-func (c Calculator) Mult(a, b int) int {
-	return a * b
+func add(nums ...int) (res int) {
+
+	for _, n := range nums {
+		res += n
+	}
+
+	return
 }
 
-func (c Calculator) Div(a, b int) int {
-	return a / b
+func sub(nums ...int) (res int) {
+	if len(nums) == 0 {
+		return
+	}
+
+	res = nums[0]
+	for _, n := range nums[1:] {
+		res -= n
+	}
+
+	return
+}
+
+func mult(nums ...int) (res int) {
+	if len(nums) == 0 {
+		return
+	}
+
+	res = nums[0]
+	for _, n := range nums[1:] {
+		if n == 0 {
+			return 0
+		}
+
+		res *= n
+	}
+
+	return
+}
+
+func div(nums ...int) (res int) {
+	if len(nums) == 0 {
+		return
+	}
+
+	res = nums[0]
+	for _, n := range nums[1:] {
+		if n == 0 {
+			return 0
+		}
+
+		res /= n
+	}
+
+	return
 }
