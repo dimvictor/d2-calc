@@ -2,5 +2,5 @@ package main
 
 func main() {
 	calc := Calculator{}
-	println(calc.Add(2, 3))
+	println(calc.Sub(2, 3))
 }
