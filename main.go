@@ -30,7 +30,7 @@ func main() {
 				continue
 			}
 
-			if opfun, ok := calc.Ops[ch]; ok {
+			if _, ok := calc.Ops[ch]; ok {
 				v, err := strconv.ParseInt(string(num), 10, 0)
 				if err != nil {
 					fmt.Printf("%v from %v\n", err, num)
@@ -40,6 +40,7 @@ func main() {
 				num = []byte{}
 
 				if sign > 0 && sign != ch {
+					opfun := calc.Ops[sign]
 					res := opfun(nums...)
 					nums = []int{res}
 				}
