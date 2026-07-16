@@ -1,3 +1,3 @@
-module github.com/dimvictor/d2-calculator
+module github.com/dimvictor/d2-calc
 
 go 1.26.5
