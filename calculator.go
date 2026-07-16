@@ -13,3 +13,7 @@ func (c Calculator) Sub(a, b int) int {
 func (c Calculator) Mult(a, b int) int {
 	return a * b
 }
+
+func (c Calculator) Div(a, b int) int {
+	return a / b
+}
